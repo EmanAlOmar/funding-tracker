@@ -11,7 +11,8 @@
     "link": "https://research.cisco.com/open-rfps",
     "notes": "Rolling (Notre Dame list). Generative AI, sustainability, cybersecurity.",
     "sponsor": "Cisco",
-    "title": "Open research RFPs"
+    "title": "Open research RFPs",
+    "dateType": "rolling"
   },
   "darpa-dso": {
     "deadline": "2027-08-27",
@@ -67,7 +68,8 @@
     "link": "https://www.nsf.gov/funding/opportunities/future-core-computer-information-science-engineering-future-computing",
     "notes": "Target date; proposals accepted anytime. Following target date Sep 9, 2027.",
     "sponsor": "NSF",
-    "title": "CISE Future Computing Research (Future CoRe), NSF 25-543"
+    "title": "CISE Future Computing Research (Future CoRe), NSF 25-543",
+    "dateType": "target"
   },
   "nsf-mri": {
     "deadline": "2027-01-29",

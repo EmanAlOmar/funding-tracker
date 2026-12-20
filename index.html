@@ -27,7 +27,7 @@ header{display:flex;justify-content:space-between;align-items:center;gap:12px;fl
 .stat b{display:block;font-size:24px}
 </style>
 <header><div><h1>Funding Tracker</h1><div class="mute">Proposals, deadlines and outcomes</div></div>
-<div><button id="csv" hidden>Export CSV</button> <button id="add" class="primary" disabled>Add proposal</button></div></header>
+<div><button id="csv" hidden>Export all (CSV)</button> <button id="add" class="primary" disabled>Add proposal</button></div></header>
 <div class="stats">
 <div class="stat"><span class="mute">Due in 30 days</span><b id="sDue">–</b></div>
 <div class="stat"><span class="mute">In preparation</span><b id="sPrep">–</b></div>
@@ -57,7 +57,8 @@ label input,label select,label textarea{color:var(--ink);font-size:15px}
 <label>Program or solicitation<input id="program" maxlength="150"></label>
 <label>PI<input id="pi" maxlength="100"></label>
 <label>Amount requested (USD)<input id="amount" type="number" min="0" step="any"></label>
-<label>Deadline<input id="deadline" type="date"></label>
+<label>Date<input id="deadline" type="date"></label>
+<label>Date type<select id="dateType"><option value="deadline">Deadline</option><option value="target">Target date</option><option value="rolling">Rolling</option></select></label>
 <label>Status<select id="status"></select></label>
 <label class="wide">Link to solicitation (https://)<input id="link" type="url" maxlength="500"></label>
 <label class="wide">Next steps and notes<textarea id="notes" rows="3" maxlength="3000"></textarea></label>
@@ -88,7 +89,7 @@ a{color:var(--acc)}small{display:block;color:var(--mute)}
 <script>
 const STATUSES=["Idea","White paper","Drafting","Internal review","Submitted","Awarded","Declined","Withdrawn"];
 const PREP=STATUSES.slice(0,4);
-const FIELDS=["title","sponsor","program","pi","amount","deadline","status","link","notes"];
+const FIELDS=["title","sponsor","program","pi","amount","deadline","dateType","status","link","notes"];
 const $=id=>document.getElementById(id);
 const money=n=>n?"$"+Number(n).toLocaleString("en-US"):"";
 let db=null,items=[],editing=null,armed=false;
@@ -105,7 +106,7 @@ function shown(){
 function render(){
   options($("fSponsor"),[...new Set(items.map(p=>p.sponsor))].sort(),"All sponsors");
   const prep=items.filter(p=>PREP.includes(p.status));
-  $("sDue").textContent=prep.filter(p=>{const d=days(p.deadline);return d!=null&&d>=0&&d<=30}).length;
+  $("sDue").textContent=prep.filter(p=>{const d=days(p.deadline);return (p.dateType||"deadline")==="deadline"&&d!=null&&d>=0&&d<=30}).length;
   $("sPrep").textContent=prep.length;
   $("sPend").textContent=items.filter(p=>p.status==="Submitted").length;
   const won=items.filter(p=>p.status==="Awarded");
@@ -113,8 +114,9 @@ function render(){
   const list=shown();
   $("rows").replaceChildren(...list.map(p=>{
     const tr=el("tr"),d=days(p.deadline),open=PREP.includes(p.status);
-    const when=el("td",p.deadline||"—");
-    if(open&&d!=null)when.append(el("small",d<0?"Overdue by "+-d+" d":d===0?"Due today":d+" days left",d<=14?"soon":""));
+    const when=el("td",p.deadline||(p.dateType==="rolling"?"Rolling":"—"));
+    if(open&&d!=null&&p.dateType==="target")when.append(el("small",d<0?"Target date passed":"Target date in "+d+" days"));
+    else if(open&&d!=null)when.append(el("small",d<0?"Overdue by "+-d+" d":d===0?"Due today":d+" days left",d<=14?"soon":""));
     const name=el("td");name.append(el("strong",p.title));
     if(p.program)name.append(el("small",p.program));
     if(p.notes)name.append(el("small",p.notes));
@@ -128,6 +130,7 @@ function render(){
 function openForm(p){
   editing=p?p.id:null;armed=false;$("form").reset();
   if(p)FIELDS.forEach(f=>$(f).value=p[f]??"");
+  if(!$("dateType").value)$("dateType").value="deadline";
   $("formTitle").textContent=p?"Edit proposal":"Add proposal";
   $("del").hidden=!p;$("del").textContent="Delete";
   $("form").hidden=false;$("form").scrollIntoView({block:"nearest"});$("title").focus();
@@ -139,6 +142,8 @@ $("cancel").onclick=()=>$("form").hidden=true;
 ["q","fSponsor","fStatus"].forEach(i=>$(i).addEventListener("input",render));
 $("form").onsubmit=async e=>{
   e.preventDefault();
+  ["title","sponsor"].forEach(f=>$(f).value=$(f).value.trim());
+  if(!$("form").reportValidity())return;
   const data={};FIELDS.forEach(f=>data[f]=$(f).value.trim());
   $("save").disabled=true;
   try{await db.doc("proposals/"+(editing||crypto.randomUUID())).set(data);$("form").hidden=true;$("msg").textContent="Saved."}
@@ -183,16 +188,17 @@ const localDownloads={save:async({filename,data})=>{const a=el("a");a.href=URL.c
     $("add").disabled=false;render();
   },()=>{clearTimeout(timer);$("msg").textContent="Couldn't load proposals. Try reopening the page."});
   db.collection("opportunities").onSnapshot(snap=>{
-    const key=o=>{const d=days(o.deadline);return d==null?"1":d>=0?"0"+o.deadline:"2"+o.deadline};
+    const key=o=>{const d=days(o.deadline);return d==null||(d<0&&o.dateType==="target")?"1":d>=0?"0"+o.deadline:"2"+o.deadline};
     const list=snap.docs.map(d=>d.data()).sort((a,b)=>key(a).localeCompare(key(b)));
     $("opps").replaceChildren(...list.map(o=>{
       const tr=el("tr"),d=days(o.deadline);
-      const when=el("td",o.deadline||"Not announced");
-      if(d!=null)when.append(el("small",d<0?"Closed":d+" days left",d>=0&&d<=30?"soon":""));
+      const when=el("td",o.deadline||(o.dateType==="rolling"?"Rolling":"Not announced"));
+      if(d!=null&&o.dateType==="target")when.append(el("small",d<0?"Target date passed":"Target date in "+d+" days"));
+      else if(d!=null)when.append(el("small",d<0?"Closed":d+" days left",d>=0&&d<=30?"soon":""));
       const name=el("td");name.append(el("strong",o.title));
       if(o.notes)name.append(el("small",o.notes));
       if(/^https:\/\//.test(o.link||"")){const a=el("a","Source");a.href=o.link;a.target="_blank";a.rel="noopener";const w=el("small");w.append(a);name.append(w)}
-      const b=el("button","Track");b.onclick=()=>{if(!db)return;openForm();["title","sponsor","deadline","link","notes"].forEach(f=>$(f).value=o[f]||"");$("status").value="Idea"};
+      const b=el("button","Track");b.onclick=()=>{if(!db)return;openForm();["title","sponsor","deadline","link","notes"].forEach(f=>$(f).value=o[f]||"");$("dateType").value=o.dateType||"deadline";$("status").value="Idea"};
       const act=el("td");act.append(b);
       tr.append(when,name,el("td",o.sponsor),act);return tr;
     }));
@@ -201,7 +207,7 @@ const localDownloads={save:async({filename,data})=>{const a=el("a");a.href=URL.c
   const dl=window.claude?await window.claude.use("downloads"):localDownloads;
   if(dl){$("csv").hidden=false;$("csv").onclick=async()=>{
     const cell=v=>{let s=String(v??"");if(/^[=+\-@]/.test(s))s="'"+s;return '"'+s.replace(/"/g,'""')+'"'};
-    const text=[FIELDS,...shown().map(p=>FIELDS.map(f=>p[f]))].map(r=>r.map(cell).join(",")).join("\r\n");
+    const text=[FIELDS,...items.map(p=>FIELDS.map(f=>p[f]))].map(r=>r.map(cell).join(",")).join("\r\n");
     try{await dl.save({filename:"funding-proposals.csv",data:text})}catch(e){}
   }}
 })();
