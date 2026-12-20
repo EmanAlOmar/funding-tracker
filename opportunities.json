@@ -1,0 +1,114 @@
+{
+  "amazon": {
+    "deadline": "",
+    "link": "https://www.amazon.science/research-awards/call-for-proposals/multilingual-and-contextual-ai-evaluation-call-for-proposals-fall-2026",
+    "notes": "Fall 2026 calls have closed. Spring 2027 not announced as of a recent listing; recent spring deadlines were in May. Link is a Fall 2026 call.",
+    "sponsor": "Amazon",
+    "title": "Amazon Research Awards, next cycle"
+  },
+  "cisco": {
+    "deadline": "",
+    "link": "https://research.cisco.com/open-rfps",
+    "notes": "Rolling (Notre Dame list). Generative AI, sustainability, cybersecurity.",
+    "sponsor": "Cisco",
+    "title": "Open research RFPs"
+  },
+  "darpa-dso": {
+    "deadline": "2027-08-27",
+    "link": "https://simpler.grants.gov/opportunity/1903b420-64ef-4f26-a4c1-c857d4de4f00",
+    "notes": "Rolling until this date.",
+    "sponsor": "DARPA",
+    "title": "Defense Sciences Office, office-wide BAA (HR001126S0015)"
+  },
+  "darpa-mxo": {
+    "deadline": "2027-06-04",
+    "link": "https://www.darpa.mil/work-with-us/opportunities",
+    "notes": "Science, devices and systems.",
+    "sponsor": "DARPA",
+    "title": "Multi X Office, office-wide BAA"
+  },
+  "darpa-sto": {
+    "deadline": "2027-01-17",
+    "link": "https://www.darpa.mil/work-with-us/opportunities",
+    "notes": "Research not covered by other STO programs. Check the BAA for submission steps.",
+    "sponsor": "DARPA",
+    "title": "Strategic Technology Office, office-wide BAA"
+  },
+  "google-phd": {
+    "deadline": "",
+    "link": "https://research.google/programs-and-events/phd-fellowship/",
+    "notes": "Usually April (Notre Dame list). Computer science PhD students; limited nominations.",
+    "sponsor": "Google",
+    "title": "PhD Fellowship"
+  },
+  "google-scholar": {
+    "deadline": "",
+    "link": "https://research.google/programs-and-events/research-scholar-program/",
+    "notes": "Usually January (Notre Dame list). Early-career professors, up to $60,000.",
+    "sponsor": "Google",
+    "title": "Research Scholar Program"
+  },
+  "microsoft": {
+    "deadline": "",
+    "link": "https://www.microsoft.com/en-us/research/academic-program/microsoft-research-fellowship/",
+    "notes": "Listed under December (Notre Dame list); check now. Faculty, PhD students, postdocs; up to $47,000.",
+    "sponsor": "Microsoft",
+    "title": "Microsoft Research Fellowship"
+  },
+  "nsf-cici": {
+    "deadline": "2027-01-20",
+    "link": "https://grantee.app/funding/agency/nsf",
+    "notes": "Date from a third-party listing; verify on nsf.gov.",
+    "sponsor": "NSF",
+    "title": "Cybersecurity Innovation for Cyberinfrastructure (CICI), NSF 25-531"
+  },
+  "nsf-core": {
+    "deadline": "2027-02-04",
+    "link": "https://www.nsf.gov/funding/opportunities/future-core-computer-information-science-engineering-future-computing",
+    "notes": "Target date; proposals accepted anytime. Following target date Sep 9, 2027.",
+    "sponsor": "NSF",
+    "title": "CISE Future Computing Research (Future CoRe), NSF 25-543"
+  },
+  "nsf-mri": {
+    "deadline": "2027-01-29",
+    "link": "https://www.nsf.gov/funding/opportunities/mri-major-research-instrumentation-program",
+    "notes": "Instrumentation. Check for limits on submissions per institution.",
+    "sponsor": "NSF",
+    "title": "Major Research Instrumentation (MRI)"
+  },
+  "nvidia": {
+    "deadline": "2026-12-31",
+    "link": "https://www.nvidia.com/en-us/industries/higher-education-research/academic-grant-program/",
+    "notes": "Full-time faculty. Notre Dame's list gives quarterly deadlines (Mar 31, Jun 30, Sep 30, Dec 31). Other sources disagree on whether it is open; check first.",
+    "sponsor": "NVIDIA",
+    "title": "Academic Grant Program"
+  },
+  "nvidia-fellowship": {
+    "deadline": "",
+    "link": "https://research.nvidia.com/graduate-fellowships",
+    "notes": "Usually September (Notre Dame list). PhD students; up to $60,000.",
+    "sponsor": "NVIDIA",
+    "title": "Graduate Fellowship Program"
+  },
+  "samsung-gro": {
+    "deadline": "",
+    "link": "https://semiconductor.samsung.com/sait/event/global-research-outreach/",
+    "notes": "Usually August (Notre Dame list). Semiconductors and system architecture.",
+    "sponsor": "Samsung",
+    "title": "Global Research Outreach (GRO)"
+  },
+  "samsung-start": {
+    "deadline": "",
+    "link": "https://sra.samsung.com/collaboration/start/process/",
+    "notes": "Usually March (Notre Dame list). AI, digital health, 6G; up to $150,000.",
+    "sponsor": "Samsung",
+    "title": "START research program"
+  },
+  "sony": {
+    "deadline": "",
+    "link": "https://researchfunding.duke.edu/sony-research-award-program",
+    "notes": "2026 round ran Jul 15 to Sep 15, up to $150K per year. 2027 dates not confirmed.",
+    "sponsor": "Sony",
+    "title": "Sony Research Award Program, next cycle"
+  }
+}
