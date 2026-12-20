@@ -120,5 +120,37 @@
     "dateType": "deadline",
     "link": "https://simpler.grants.gov/opportunity/5405aab0-e416-4386-bd4b-88f2f07dbb0a",
     "notes": "Track 1 up to $300K; Tracks 2 and 3 up to $1.5M. Next round is in early September 2027; confirm the date."
+  },
+  "army-arl": {
+    "title": "DEVCOM ARL BAA for Foundational Research, including ARO (W911NF-23-S-0001)",
+    "sponsor": "Army",
+    "deadline": "2027-11-20",
+    "dateType": "deadline",
+    "link": "https://apply07.grants.gov/grantsws/rest/opportunity/att/download/322329",
+    "notes": "Open continuously until this date. White papers and full proposals."
+  },
+  "navy-onr": {
+    "title": "ONR Long Range BAA for Navy and Marine Corps S&T (N0001425SB001)",
+    "sponsor": "Navy",
+    "deadline": "2027-03-31",
+    "dateType": "deadline",
+    "link": "https://www.onr.navy.mil/work-with-us/funding-opportunities/fy25-long-range-broad-agency-announcement-baa-navy-and-marine",
+    "notes": "Full proposals accepted until this date. Check ONR for amendments or a successor."
+  },
+  "dha-rd": {
+    "title": "DHA Research and Development BAA for Extramural Medical Research, FY23-FY27",
+    "sponsor": "DHA",
+    "deadline": "2027-09-30",
+    "dateType": "deadline",
+    "link": "https://ausgrant.com/us/grants/federal",
+    "notes": "Date from a third-party listing; verify on Grants.gov."
+  },
+  "usaf-afosr": {
+    "title": "Research Interests of the Air Force Office of Scientific Research",
+    "sponsor": "USAF",
+    "deadline": "",
+    "dateType": "rolling",
+    "link": "https://ausgrant.com/us/grants/federal",
+    "notes": "Listed as rolling by a third party; check the current AFOSR announcement."
   }
 }
