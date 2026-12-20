@@ -1,0 +1,20 @@
+name: Import funding opportunities
+on:
+  schedule:
+    - cron: "17 11 * * 1"  # Mondays, 11:17 UTC
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  import:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 scripts/import_grants.py
+      - name: Commit changes
+        run: |
+          git diff --quiet opportunities.json && exit 0
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "Update funding opportunities from Grants.gov" opportunities.json
+          git push

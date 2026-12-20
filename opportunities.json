@@ -112,5 +112,13 @@
     "notes": "2026 round ran Jul 15 to Sep 15, up to $150K per year. 2027 dates not confirmed.",
     "sponsor": "Sony",
     "title": "Sony Research Award Program, next cycle"
+  },
+  "nsf-pesose": {
+    "title": "Pathways to Enable Secure Open-Source Ecosystems (PESOSE, formerly POSE), NSF 26-506",
+    "sponsor": "NSF",
+    "deadline": "2027-03-02",
+    "dateType": "deadline",
+    "link": "https://simpler.grants.gov/opportunity/5405aab0-e416-4386-bd4b-88f2f07dbb0a",
+    "notes": "Track 1 up to $300K; Tracks 2 and 3 up to $1.5M. Next round is in early September 2027; confirm the date."
   }
 }

@@ -37,7 +37,8 @@ header{display:flex;justify-content:space-between;align-items:center;gap:12px;fl
 <p id="msg" role="status">Loading…</p>
 
 <h2>Funding opportunities</h2>
-<p class="mute">Checked Dec 20, 2026. This list does not update itself, so confirm dates with the sponsor.</p>
+<p class="mute">Hand-added entries were checked Dec 20, 2026. Grants.gov entries refresh when the import runs. Confirm dates with the sponsor.</p>
+<div class="filters"><input id="oq" type="search" placeholder="Search calls, e.g. POSE or robotics" aria-label="Search opportunities"><select id="oSponsor" aria-label="Filter opportunities by sponsor"></select></div>
 <div style="overflow-x:auto;background:var(--card);border:1px solid var(--line);border-radius:10px"><table><thead><tr><th>Deadline</th><th>Opportunity</th><th>Sponsor</th><th></th></tr></thead><tbody id="opps"><tr><td colspan="4">Loading…</td></tr></tbody></table></div>
 
 <style>
@@ -187,9 +188,12 @@ const localDownloads={save:async({filename,data})=>{const a=el("a");a.href=URL.c
     if($("msg").textContent.includes("oading"))$("msg").textContent="";
     $("add").disabled=false;render();
   },()=>{clearTimeout(timer);$("msg").textContent="Couldn't load proposals. Try reopening the page."});
-  db.collection("opportunities").onSnapshot(snap=>{
+  let opps=[];
+  const renderOpps=()=>{
     const key=o=>{const d=days(o.deadline);return d==null||(d<0&&o.dateType==="target")?"1":d>=0?"0"+o.deadline:"2"+o.deadline};
-    const list=snap.docs.map(d=>d.data()).sort((a,b)=>key(a).localeCompare(key(b)));
+    options($("oSponsor"),[...new Set(opps.map(o=>o.sponsor))].sort(),"All sponsors");
+    const q=$("oq").value.toLowerCase(),s=$("oSponsor").value;
+    const list=opps.filter(o=>(!s||o.sponsor===s)&&[o.title,o.notes].join(" ").toLowerCase().includes(q)).sort((a,b)=>key(a).localeCompare(key(b)));
     $("opps").replaceChildren(...list.map(o=>{
       const tr=el("tr"),d=days(o.deadline);
       const when=el("td",o.deadline||(o.dateType==="rolling"?"Rolling":"Not announced"));
@@ -202,8 +206,10 @@ const localDownloads={save:async({filename,data})=>{const a=el("a");a.href=URL.c
       const act=el("td");act.append(b);
       tr.append(when,name,el("td",o.sponsor),act);return tr;
     }));
-    if(!list.length){const td=el("td","No opportunities listed.");td.colSpan=4;const tr=el("tr");tr.append(td);$("opps").append(tr)}
-  },()=>{const td=el("td","Couldn't load opportunities. Serve this folder over HTTP (see README).");td.colSpan=4;const tr=el("tr");tr.append(td);$("opps").replaceChildren(tr)});
+    if(!list.length){const td=el("td",opps.length?"No calls match. Try another word.":"No opportunities listed.");td.colSpan=4;const tr=el("tr");tr.append(td);$("opps").append(tr)}
+  };
+  ["oq","oSponsor"].forEach(i=>$(i).addEventListener("input",renderOpps));
+  db.collection("opportunities").onSnapshot(snap=>{opps=snap.docs.map(d=>d.data());renderOpps()},()=>{const td=el("td","Couldn't load opportunities. Serve this folder over HTTP (see README).");td.colSpan=4;const tr=el("tr");tr.append(td);$("opps").replaceChildren(tr)});
   const dl=window.claude?await window.claude.use("downloads"):localDownloads;
   if(dl){$("csv").hidden=false;$("csv").onclick=async()=>{
     const cell=v=>{let s=String(v??"");if(/^[=+\-@]/.test(s))s="'"+s;return '"'+s.replace(/"/g,'""')+'"'};
