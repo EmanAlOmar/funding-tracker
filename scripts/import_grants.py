@@ -1,13 +1,32 @@
-"""Refresh NSF and DARPA entries in opportunities.json from Grants.gov."""
+"""Refresh NSF and Department of Defense entries in opportunities.json from Grants.gov."""
 import html
 import json
 import pathlib
+import re
 import urllib.request
 from datetime import datetime
 
 API = "https://api.grants.gov/v1/api/search2"
 FILE = pathlib.Path(__file__).resolve().parent.parent / "opportunities.json"
-SPONSORS = {"NSF": "NSF", "DOD-DARPA": "DARPA"}  # agency code prefix -> sponsor
+# First match wins. Tested against "<agency code> <agency name>" of DOD calls.
+DOD_SPONSORS = [
+    ("DARPA", r"DARPA|Advanced Research Projects"),
+    ("DMEA", r"DMEA|Microelectronics Activity"),
+    ("DHA", r"DOD-DHA|Defense Health"),
+    ("Navy", r"DOD-ONR|DOD-NRL|DOD-NAV|Naval|Navy|Marine Corps"),
+    ("USAF", r"DOD-AF|DOD-USAFA|Air Force"),
+    ("Army", r"DOD-AM|DOD-COE|Army|Engineer Research"),
+]
+
+
+def sponsor_of(hit):
+    code = hit.get("agencyCode") or ""
+    if code.startswith("NSF"):
+        return "NSF"
+    if not code.startswith("DOD"):
+        return None
+    text = f"{code} {hit.get('agency') or ''}"
+    return next((name for name, pattern in DOD_SPONSORS if re.search(pattern, text, re.I)), None)
 
 
 def post(body):
@@ -36,8 +55,7 @@ def iso(date):
 
 
 def convert(hit):
-    code = hit.get("agencyCode") or ""
-    sponsor = next((name for prefix, name in SPONSORS.items() if code.startswith(prefix)), None)
+    sponsor = sponsor_of(hit)
     if not sponsor:
         return None
     forecast = "Forecast only. " if hit.get("oppStatus") == "forecasted" else ""
@@ -63,7 +81,7 @@ def merge(existing, hits):
             continue
         imported[f"gg-{hit['id']}"] = entry
     if not imported:
-        raise RuntimeError("No NSF or DARPA calls returned; leaving the file unchanged.")
+        raise RuntimeError("No NSF or DOD calls returned; leaving the file unchanged.")
     return {**manual, **imported}
 
 
